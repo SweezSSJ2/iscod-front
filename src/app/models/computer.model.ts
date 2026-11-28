@@ -1,7 +1,10 @@
-import { Workspace } from './workspace.model';
-
 export interface Computer {
     id: string;
-    workspace: Workspace;
     name: string;
+    workspaceId: string;
+}
+
+export interface ComputerRequest {
+    name: string;
+    workspaceId: string;
 }

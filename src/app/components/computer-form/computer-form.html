@@ -1,1 +1,50 @@
-<p>computer-form works!</p>
+<form [formGroup]="form" (ngSubmit)="save()" novalidate class="card shadow-sm p-4 mt-3">
+
+  <h2 class="h5 mb-4">Ajouter un poste</h2>
+
+  <div class="mb-3">
+
+    <label for="computerName" class="form-label">Nom du poste</label>
+
+    <input
+      id="computerName"
+      type="text"
+      class="form-control"
+      formControlName="name"
+      placeholder="Ex : AT-01"
+      required
+      [class.is-invalid]="nameInvalid"
+      [attr.aria-invalid]="nameInvalid"
+      aria-describedby="computerNameError"
+    />
+
+    @if (nameInvalid) {
+
+      <div id="computerNameError" class="invalid-feedback d-block">
+        Le nom du poste est obligatoire.
+      </div>
+
+    }
+
+  </div>
+
+  <div>
+
+    <button type="submit" class="btn btn-primary" [disabled]="loading()">
+
+      @if (loading()) {
+
+        <span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>
+        Enregistrement...
+
+      } @else {
+
+        Ajouter le poste
+
+      }
+
+    </button>
+    
+  </div>
+
+</form>
