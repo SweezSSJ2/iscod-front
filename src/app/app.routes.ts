@@ -3,31 +3,22 @@ import { Routes } from '@angular/router';
 export const routes: Routes = [
   {
     path: 'offices',
+    title: 'Espaces de coworking',
     loadComponent: () =>
-      import('./components/office-list/office-list')
-        .then(m => m.OfficeList)
+      import('./components/office-list/office-list').then(m => m.OfficeList)
   },
   {
-    path: 'offices/:officeId',
+    path: 'offices/:officeId/workspaces',
+    title: 'Zones de travail',
     loadComponent: () =>
-      import('./components/office/office')
-        .then(m => m.Office)
+      import('./components/workspace-list/workspace-list').then(m => m.WorkspaceList)
   },
-  {
-    path: 'offices/:officeId/workspaces/:workspaceId',
+    {
+    path: 'workspaces/:workspaceId/computers',
+    title: 'Postes de travail',
     loadComponent: () =>
-      import('./components/workspace/workspace')
-        .then(m => m.Workspace)
+      import('./components/computer-list/computer-list').then(m => m.ComputerList)
   },
-  {
-    path: 'computers/:computerId/book',
-    loadComponent: () =>
-      import('./components/booking-form/booking-form')
-        .then(m => m.BookingForm)
-  },
-  {
-    path: '',
-    redirectTo: 'offices',
-    pathMatch: 'full'
-  }
+  { path: '', redirectTo: 'offices', pathMatch: 'full' },
+  { path: '**', redirectTo: 'offices' }
 ];

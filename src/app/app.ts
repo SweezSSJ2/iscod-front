@@ -2,6 +2,7 @@ import { RouterOutlet } from '@angular/router';
 import { Component, signal } from '@angular/core';
 import { Header } from './components/header/header';
 import { Footer } from './components/footer/footer';
+import { Toast } from './components/toast/toast';
 
 @Component({
   selector: 'app-root',
@@ -9,6 +10,7 @@ import { Footer } from './components/footer/footer';
     RouterOutlet,
     Header,
     Footer,
+    Toast
 ],
   templateUrl: './app.html',
   styleUrl: './app.scss'

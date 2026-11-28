@@ -1,11 +1,18 @@
 <div class="d-flex flex-column min-vh-100">
 
+  <a class="visually-hidden-focusable" href="#main"
+     (click)="$event.preventDefault(); main.focus()">
+    Aller au contenu principal
+  </a>
+
   <app-header />
 
-  <main class="container my-4 flex-grow-1">
+  <main #main id="main" tabindex="-1" class="container my-4 flex-grow-1">
     <router-outlet />
   </main>
 
   <app-footer />
+
+  <app-toast />
 
 </div>

@@ -1,1 +1,44 @@
-/* You can add global styles to this file, and also import other style files */
+.card-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+@media (min-width: 768px) {
+  .card-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.card-clickable {
+  position: relative;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card-clickable:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+.card-clickable .card-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.card-clickable .card-action {
+  position: relative;
+  z-index: 2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-clickable { transition: none; }
+}
+
+.panel {
+  border: none;
+  border-radius: 12px;
+}
