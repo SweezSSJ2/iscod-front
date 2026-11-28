@@ -1,68 +1,76 @@
-<div class="card shadow-sm p-4 mt-3">
+<form [formGroup]="form" (ngSubmit)="save()" novalidate class="card panel shadow-sm p-4 mt-3">
 
-  <h5 class="mb-4">{{ title() }}</h5>
+  <h2 class="h5 mb-4">Ajouter un espace de coworking</h2>
 
   <div class="mb-3">
-    <label for="officeName" class="form-label">Nom de l'office</label>
+
+    <label for="officeName" class="form-label">Nom de l'espace</label>
 
     <input
       id="officeName"
       type="text"
       class="form-control"
+      formControlName="name"
       placeholder="Ex : Paris République"
-      [(ngModel)]="office.name"
+      required
+      [class.is-invalid]="invalid('name')"
+      [attr.aria-invalid]="invalid('name')"
+      aria-describedby="officeNameError"
     />
+
+    @if (invalid('name')) {
+
+      <div id="officeNameError" class="invalid-feedback d-block">
+        Le nom est obligatoire.
+      </div>
+
+    }
+
   </div>
 
   <div class="mb-3">
+
     <label for="officeAddress" class="form-label">Adresse</label>
 
     <input
       id="officeAddress"
       type="text"
       class="form-control"
-      placeholder="Ex : Place de la République, 75000 Paris"
-      [(ngModel)]="office.address"
+      formControlName="address"
+      placeholder="Ex : Place de la République, 75011 Paris"
+      required
+      [class.is-invalid]="invalid('address')"
+      [attr.aria-invalid]="invalid('address')"
+      aria-describedby="officeAddressError"
     />
+
+    @if (invalid('address')) {
+
+      <div id="officeAddressError" class="invalid-feedback d-block">
+        L'adresse est obligatoire.
+      </div>
+
+    }
+
   </div>
 
-  @if (successMessage()) {
-    <div class="alert alert-success">
-      {{ successMessage() }}
-    </div>
-  }
+  <div>
 
-  @if (errorMessage()) {
-    <div class="alert alert-danger">
-      {{ errorMessage() }}
-    </div>
-  }
+    <button type="submit" class="btn btn-primary" [disabled]="loading()">
 
-  <div class="d-flex gap-2">
-
-    <button
-      type="button"
-      class="btn btn-primary"
-      (click)="save()"
-      [disabled]="loading()"
-    >
       @if (loading()) {
-        <span class="spinner-border spinner-border-sm me-2"></span>
+
+        <span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>
         Enregistrement...
+
       } @else {
-        Ajouter l'office
+
+        Ajouter l'espace
+
       }
-    </button>
 
-    <button
-      type="button"
-      class="btn btn-outline-secondary"
-      (click)="cancel()"
-      [disabled]="loading()"
-    >
-      Annuler
     </button>
-
+    
   </div>
 
-</div>
+</form>

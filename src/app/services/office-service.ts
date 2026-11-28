@@ -1,3 +1,4 @@
+import { environment } from '../../environments/environment';
 import { Injectable, inject } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable } from 'rxjs';
@@ -10,7 +11,7 @@ export class OfficeService {
 
   private http = inject(HttpClient);
 
-  private apiUrl = 'http://localhost:8080/offices';
+  private apiUrl = `${environment.apiUrl}/offices`;
 
   private headers = new HttpHeaders({
     Authorization: 'Basic ' + btoa('admin:admin123')

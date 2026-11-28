@@ -1,22 +1,21 @@
-import { RouterLink } from '@angular/router';
 import { Component, OnInit, inject, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { Office } from '../../models/office.model';
 import { OfficeService } from '../../services/office-service';
+import { ToastService } from '../../services/toast-service';
 import { OfficeForm } from '../office-form/office-form';
 
 @Component({
   selector: 'app-office-list',
   standalone: true,
-  imports: [
-    RouterLink,
-    OfficeForm
-  ],
+  imports: [RouterLink, OfficeForm],
   templateUrl: './office-list.html',
   styleUrl: './office-list.scss'
 })
 export class OfficeList implements OnInit {
 
   private officeService = inject(OfficeService);
+  private toast = inject(ToastService);
 
   offices = signal<Office[]>([]);
 
@@ -26,20 +25,15 @@ export class OfficeList implements OnInit {
 
   loadOffices(): void {
     this.officeService.getAllOffices().subscribe({
-      next: (data: Office[]) => {
-        this.offices.set(data);
-        console.log('Liste des offices actualisée :', data);
-      },
-      error: (error) => {
-        console.error('Erreur :', error);
-      }
+      next: (data: Office[]) => this.offices.set(data),
+      error: () => this.toast.error('Impossible de récupérer les espaces de coworking.')
     });
   }
 
   deleteOffice(id: string, name: string): void {
-
     const confirmation = confirm(
-      `Voulez-vous vraiment supprimer l'office "${name}" ?`
+      `Voulez-vous vraiment supprimer l'espace "${name}" ? ` +
+      `Ses zones et leurs postes seront également supprimés.`
     );
 
     if (!confirmation) {
@@ -48,14 +42,10 @@ export class OfficeList implements OnInit {
 
     this.officeService.deleteOffice(id).subscribe({
       next: () => {
-        console.log('Office supprimé :', name);
-
+        this.toast.success(`Espace "${name}" supprimé.`);
         this.loadOffices();
       },
-      error: (error) => {
-        console.error('Erreur lors de la suppression :', error);
-        alert('Impossible de supprimer cet office.');
-      }
+      error: () => this.toast.error(`Impossible de supprimer l'espace "${name}".`)
     });
   }
 }
