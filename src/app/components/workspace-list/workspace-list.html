@@ -1,1 +1,78 @@
-<p>workspace-list works!</p>
+<div class="container my-4">
+
+  <app-back-button [fallback]="['/offices']" />
+
+  <h1 class="mb-4">Les salles de cet espace</h1>
+
+  @if (officeId()) {
+
+    <app-workspace-form [officeId]="officeId()" (workspaceCreated)="loadWorkspaces()" />
+
+  }
+
+  <section class="card panel shadow-sm p-4 mt-4" aria-labelledby="workspaces-title">
+
+    <h2 id="workspaces-title" class="h5 mb-4">Zones de travail</h2>
+
+    @if (loading()) {
+
+      <p role="status" class="mb-0">Chargement des salles...</p>
+
+    } @else if (errorMessage()) {
+
+      <div class="alert alert-danger mb-0" role="alert">{{ errorMessage() }}</div>
+
+    } @else if (workspaces().length > 0) {
+
+      <ul class="card-grid">
+
+        @for (workspace of workspaces(); track workspace.id) {
+
+          <li>
+
+            <div class="card card-clickable h-100">
+
+              <div class="card-body">
+
+                <h3 class="card-title h5">
+
+                  <a class="card-link text-decoration-none"
+                     [routerLink]="['/workspaces', workspace.id, 'computers']">
+                    {{ workspace.name }}
+                  </a>
+
+                </h3>
+
+                <p class="text-body-secondary mb-1">Code : {{ workspace.code }}</p>
+
+                <p class="mb-0">Capacité : {{ workspace.capacity }} personnes</p>
+
+              </div>
+
+              <div class="card-footer bg-transparent border-0 text-end">
+
+                <button type="button"
+                        class="btn btn-sm btn-outline theme-danger card-action"
+                        (click)="deleteWorkspace(workspace)">
+                  Supprimer<span class="visually-hidden"> {{ workspace.name }}</span>
+                </button>
+
+              </div>
+
+            </div>
+
+          </li>
+          
+        }
+
+      </ul>
+
+    } @else {
+
+      <p class="text-body-secondary mb-0">Aucune salle disponible dans cet espace.</p>
+
+    }
+
+  </section>
+
+</div>

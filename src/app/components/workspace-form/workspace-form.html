@@ -1,1 +1,95 @@
-<p>workspace-form works!</p>
+<form [formGroup]="form" (ngSubmit)="save()" novalidate class="card shadow-sm p-4 mt-3">
+
+  <h2 class="h5 mb-4">Ajouter une zone de travail</h2>
+
+  <div class="mb-3">
+
+    <label for="workspaceCode" class="form-label">Code de la zone</label>
+
+    <input
+      id="workspaceCode"
+      type="text"
+      class="form-control"
+      formControlName="code"
+      placeholder="Ex : AT"
+      required
+      [class.is-invalid]="invalid('code')"
+      [attr.aria-invalid]="invalid('code')"
+      aria-describedby="workspaceCodeHelp workspaceCodeError"
+    />
+
+    <div id="workspaceCodeHelp" class="form-text">
+      Le code doit être en majuscule.
+    </div>
+
+    @if (invalid('code')) {
+
+      <div id="workspaceCodeError" class="invalid-feedback d-block">
+        Le code est obligatoire.
+      </div>
+
+    }
+
+  </div>
+
+  <div class="mb-3">
+
+    <label for="workspaceName" class="form-label">Nom de la zone</label>
+
+    <input
+      id="workspaceName"
+      type="text"
+      class="form-control"
+      formControlName="name"
+      placeholder="Ex : Atlas"
+      required
+      [class.is-invalid]="invalid('name')"
+      [attr.aria-invalid]="invalid('name')"
+      aria-describedby="workspaceNameError"
+    />
+
+    @if (invalid('name')) {
+
+      <div id="workspaceNameError" class="invalid-feedback d-block">
+        Le nom est obligatoire.
+      </div>
+
+    }
+
+  </div>
+
+  <div class="mb-3">
+
+    <label for="workspaceCapacity" class="form-label">Capacité (nombre de postes)</label>
+
+    <input
+      id="workspaceCapacity"
+      type="number"
+      min="1"
+      class="form-control"
+      formControlName="capacity"
+      required
+    />
+
+  </div>
+
+  <div>
+
+    <button type="submit" class="btn-outline theme-success" [disabled]="loading()">
+
+      @if (loading()) {
+
+        <span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>
+        Enregistrement...
+
+      } @else {
+
+        Ajouter la zone
+
+      }
+
+    </button>
+    
+  </div>
+
+</form>

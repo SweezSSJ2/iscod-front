@@ -1,11 +1,13 @@
-import { Office } from './office.model';
-import { Computer } from './computer.model';
-
 export interface Workspace {
     id: string;
-    office: Office;
+    officeId: string;
     code: string;
     name: string;
     capacity: number;
-    computers: Computer[];
+}
+
+export interface WorkspaceRequest {
+    code: string;
+    name: string;
+    capacity: number;
 }
