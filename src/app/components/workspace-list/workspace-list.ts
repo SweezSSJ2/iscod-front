@@ -3,7 +3,7 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 import { WorkspaceService } from '../../services/workspace-service';
 import { ToastService } from '../../services/toast-service';
 import { AuthService } from '../../services/auth-service';
-import { Workspace } from '../../models/workspace.model';
+import { Workspace, WorkspaceOccupancy } from '../../models/workspace.model';
 import { BackButton } from '../back-button/back-button';
 import { WorkspaceForm } from '../workspace-form/workspace-form';
 
@@ -23,6 +23,7 @@ export class WorkspaceList implements OnInit {
 
   officeId = signal('');
   workspaces = signal<Workspace[]>([]);
+  occupancy = signal<ReadonlyMap<string, WorkspaceOccupancy>>(new Map());
   loading = signal(true);
   errorMessage = signal('');
 
@@ -44,11 +45,23 @@ export class WorkspaceList implements OnInit {
       next: (data) => {
         this.workspaces.set(data);
         this.loading.set(false);
+        this.loadOccupancy();
       },
       error: () => {
         this.errorMessage.set('Impossible de récupérer les zones.');
         this.loading.set(false);
       }
+    });
+  }
+
+  loadOccupancy(): void {
+    if (!this.auth.isAdmin()) {
+      return;
+    }
+
+    this.workspaceService.getOccupancyByOffice(this.officeId()).subscribe({
+      next: (data) => this.occupancy.set(new Map(data.map((o) => [o.workspaceId, o]))),
+      error: () => this.toast.error('Impossible de récupérer le taux d’occupation des zones.')
     });
   }
 

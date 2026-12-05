@@ -45,6 +45,19 @@
                 Code {{ workspace.code }} · {{ workspace.capacity }} postes
               </p>
 
+              @if (occupancy().get(workspace.id); as occ) {
+
+                <p class="card-text small mt-3 mb-1">
+                  Occupation pour aujourd'hui :
+                  <strong>{{ occ.booked }}/{{ occ.total }} postes ({{ occ.rate }} %)</strong>
+                </p>
+
+                <div class="progress occupancy-bar" aria-hidden="true">
+                  <div class="progress-bar" [style.width.%]="occ.rate"></div>
+                </div>
+
+              }
+
             </div>
 
             @if (auth.isAdmin()) {
