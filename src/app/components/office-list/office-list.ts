@@ -4,6 +4,7 @@ import { Office } from '../../models/office.model';
 import { OfficeService } from '../../services/office-service';
 import { ToastService } from '../../services/toast-service';
 import { OfficeForm } from '../office-form/office-form';
+import { AuthService } from '../../services/auth-service';
 
 @Component({
   selector: 'app-office-list',
@@ -16,8 +17,11 @@ export class OfficeList implements OnInit {
 
   private officeService = inject(OfficeService);
   private toast = inject(ToastService);
+  protected readonly auth = inject(AuthService);
 
   offices = signal<Office[]>([]);
+  loading = signal(true);
+  errorMessage = signal('');
 
   ngOnInit(): void {
     this.loadOffices();
@@ -25,8 +29,14 @@ export class OfficeList implements OnInit {
 
   loadOffices(): void {
     this.officeService.getAllOffices().subscribe({
-      next: (data: Office[]) => this.offices.set(data),
-      error: () => this.toast.error('Impossible de récupérer les espaces de coworking.')
+      next: (data: Office[]) => {
+        this.offices.set(data);
+        this.loading.set(false);
+      },
+      error: () => {
+        this.errorMessage.set('Impossible de récupérer les espaces de coworking.');
+        this.loading.set(false);
+      }
     });
   }
 

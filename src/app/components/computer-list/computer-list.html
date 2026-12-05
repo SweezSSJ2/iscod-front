@@ -1,71 +1,82 @@
-<div class="container my-4">
+@if (workspace(); as ws) {
 
-  @if (workspace(); as ws) {
+  <app-back-button [fallback]="['/offices', ws.officeId, 'workspaces']" />
 
-    <app-back-button [fallback]="['/offices', ws.officeId, 'workspaces']" />
+  <h1 class="h2 mb-1">{{ ws.name }}</h1>
 
-    <h1 class="mb-1">{{ ws.name }}</h1>
+  <p class="text-body-secondary mb-4">
+    Code {{ ws.code }} · {{ computers().length }} / {{ ws.capacity }} postes
+  </p>
 
-    <p class="text-body-secondary">
-      Code {{ ws.code }} · {{ computers().length }} / {{ ws.capacity }} postes
-    </p>
+  @if (auth.isAdmin()) {
 
     <app-computer-form [workspaceId]="ws.id" (computerCreated)="loadComputers()" />
 
   }
 
-  <section class="card panel shadow-sm p-4 mt-4" aria-labelledby="computers-title">
+}
 
-    <h2 id="computers-title" class="h5 mb-4">Postes de travail</h2>
+<section class="card panel shadow-sm p-4 mt-4" aria-labelledby="computers-title">
 
-    @if (loading()) {
+  <h2 id="computers-title" class="h5 mb-4">Postes de travail</h2>
 
-      <p role="status" class="mb-0">Chargement des postes...</p>
+  @if (loading()) {
 
-    } @else if (errorMessage()) {
+    <p role="status" class="mb-0">Chargement des postes...</p>
 
-      <div class="alert alert-danger mb-0" role="alert">{{ errorMessage() }}</div>
+  } @else if (errorMessage()) {
 
-    } @else if (computers().length > 0) {
+    <div class="alert alert-danger mb-0" role="alert">{{ errorMessage() }}</div>
 
-      <ul class="card-grid">
+  } @else if (computers().length > 0) {
 
-        @for (computer of computers(); track computer.id) {
+    <ul class="card-grid">
 
-          <li>
+      @for (computer of computers(); track computer.id) {
 
-            <div class="card h-100">
+        <li>
 
-              <div class="card-body d-flex justify-content-between align-items-center">
+          <div class="card card-clickable h-100">
 
-                <h3 class="card-title h5 mb-0">{{ computer.name }}</h3>
+            <div class="card-body">
 
-                <div class="card-footer bg-transparent border-0 text-end">
+              <h3 class="card-title h5">
+                <a class="card-link text-decoration-none"
+                   [routerLink]="['/computers', computer.id, 'booking']">
+                  {{ computer.name }}<span class="visually-hidden"> : réserver ce poste</span>
+                </a>
+              </h3>
 
-                  <button type="button"
-                          class="btn btn-sm btn-outline theme-danger card-action"
-                          (click)="deleteComputer(computer)">
-                    Supprimer<span class="visually-hidden"> {{ computer.name }}</span>
-                  </button>
-
-                </div>
-
-              </div>
+              <p class="card-text text-body-secondary mb-0">Réserver ce poste</p>
 
             </div>
 
-          </li>
+            @if (auth.isAdmin()) {
 
-        }
-        
-      </ul>
+              <div class="card-footer bg-transparent border-0 text-end">
 
-    } @else {
+                <button type="button"
+                        class="btn btn-sm btn-outline-danger card-action"
+                        (click)="deleteComputer(computer)">
+                  Supprimer<span class="visually-hidden"> {{ computer.name }}</span>
+                </button>
 
-      <p class="text-body-secondary mb-0">Aucun poste dans cette zone.</p>
+              </div>
 
-    }
+            }
 
-  </section>
+          </div>
 
-</div>
+        </li>
+
+      }
+
+    </ul>
+
+  } @else {
+
+    <p class="text-body-secondary mb-0">Aucun poste dans cette zone.</p>
+
+  }
+
+</section>

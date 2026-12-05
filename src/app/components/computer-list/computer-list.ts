@@ -5,13 +5,15 @@ import { Workspace } from '../../models/workspace.model';
 import { ComputerService } from '../../services/computer-service';
 import { WorkspaceService } from '../../services/workspace-service';
 import { ToastService } from '../../services/toast-service';
+import { AuthService } from '../../services/auth-service';
 import { BackButton } from '../back-button/back-button';
 import { ComputerForm } from '../computer-form/computer-form';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-computer-list',
   standalone: true,
-  imports: [BackButton, ComputerForm],
+  imports: [BackButton, ComputerForm, RouterLink],
   templateUrl: './computer-list.html',
   styleUrl: './computer-list.scss'
 })
@@ -21,6 +23,7 @@ export class ComputerList implements OnInit {
   private computerService = inject(ComputerService);
   private workspaceService = inject(WorkspaceService);
   private toast = inject(ToastService);
+  protected readonly auth = inject(AuthService);
 
   private workspaceId = '';
 

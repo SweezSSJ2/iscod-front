@@ -1,12 +1,26 @@
-<div class="container">
+<h1 class="h2 mb-1">Nos espaces de coworking</h1>
 
-  <h1 class="my-4">Nos espaces de coworking</h1>
+<p class="text-body-secondary mb-4">Choisissez un espace pour consulter ses zones de travail.</p>
+
+@if (auth.isAdmin()) {
 
   <app-office-form (officeCreated)="loadOffices()" />
 
-  <section class="card panel shadow-sm p-4 mt-4" aria-labelledby="offices-title">
+}
 
-    <h2 id="offices-title" class="h5 mb-4">Espaces de coworking</h2>
+<section class="card panel shadow-sm p-4 mt-4" aria-labelledby="offices-title">
+
+  <h2 id="offices-title" class="h5 mb-4">Espaces de coworking</h2>
+
+  @if (loading()) {
+
+    <p role="status" class="mb-0">Chargement des espaces...</p>
+
+  } @else if (errorMessage()) {
+
+    <div class="alert alert-danger mb-0" role="alert">{{ errorMessage() }}</div>
+
+  } @else if (offices().length > 0) {
 
     <ul class="card-grid">
 
@@ -19,36 +33,42 @@
             <div class="card-body">
 
               <h3 class="card-title h5">
-
                 <a class="card-link text-decoration-none"
                    [routerLink]="['/offices', office.id, 'workspaces']">
                   {{ office.name }}
                 </a>
-
               </h3>
 
               <p class="card-text text-body-secondary mb-0">{{ office.address }}</p>
 
             </div>
 
-            <div class="card-footer bg-transparent border-0 text-end">
+            @if (auth.isAdmin()) {
 
-              <button type="button"
-                      class="btn btn-sm btn-outline theme-danger card-action"
-                      (click)="deleteOffice(office.id, office.name)">
-                Supprimer<span class="visually-hidden"> {{ office.name }}</span>
-              </button>
+              <div class="card-footer bg-transparent border-0 text-end">
 
-            </div>
+                <button type="button"
+                        class="btn btn-sm btn-outline-danger card-action"
+                        (click)="deleteOffice(office.id, office.name)">
+                  Supprimer<span class="visually-hidden"> {{ office.name }}</span>
+                </button>
+
+              </div>
+
+            }
 
           </div>
 
         </li>
 
       }
-      
+
     </ul>
 
-  </section>
+  } @else {
 
-</div>
+    <p class="text-body-secondary mb-0">Aucun espace de coworking pour le moment.</p>
+
+  }
+
+</section>

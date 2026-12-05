@@ -1,78 +1,78 @@
-<div class="container my-4">
+<app-back-button [fallback]="['/offices']" />
 
-  <app-back-button [fallback]="['/offices']" />
+<h1 class="h2 mb-1">Les zones de cet espace</h1>
 
-  <h1 class="mb-4">Les salles de cet espace</h1>
+<p class="text-body-secondary mb-4">Choisissez une zone pour consulter ses postes et en réserver un.</p>
 
-  @if (officeId()) {
+@if (officeId() && auth.isAdmin()) {
 
-    <app-workspace-form [officeId]="officeId()" (workspaceCreated)="loadWorkspaces()" />
+  <app-workspace-form [officeId]="officeId()" (workspaceCreated)="loadWorkspaces()" />
 
-  }
+}
 
-  <section class="card panel shadow-sm p-4 mt-4" aria-labelledby="workspaces-title">
+<section class="card panel shadow-sm p-4 mt-4" aria-labelledby="workspaces-title">
 
-    <h2 id="workspaces-title" class="h5 mb-4">Zones de travail</h2>
+  <h2 id="workspaces-title" class="h5 mb-4">Zones de travail</h2>
 
-    @if (loading()) {
+  @if (loading()) {
 
-      <p role="status" class="mb-0">Chargement des salles...</p>
+    <p role="status" class="mb-0">Chargement des zones...</p>
 
-    } @else if (errorMessage()) {
+  } @else if (errorMessage()) {
 
-      <div class="alert alert-danger mb-0" role="alert">{{ errorMessage() }}</div>
+    <div class="alert alert-danger mb-0" role="alert">{{ errorMessage() }}</div>
 
-    } @else if (workspaces().length > 0) {
+  } @else if (workspaces().length > 0) {
 
-      <ul class="card-grid">
+    <ul class="card-grid">
 
-        @for (workspace of workspaces(); track workspace.id) {
+      @for (workspace of workspaces(); track workspace.id) {
 
-          <li>
+        <li>
 
-            <div class="card card-clickable h-100">
+          <div class="card card-clickable h-100">
 
-              <div class="card-body">
+            <div class="card-body">
 
-                <h3 class="card-title h5">
+              <h3 class="card-title h5">
+                <a class="card-link text-decoration-none"
+                   [routerLink]="['/workspaces', workspace.id, 'computers']">
+                  {{ workspace.name }}
+                </a>
+              </h3>
 
-                  <a class="card-link text-decoration-none"
-                     [routerLink]="['/workspaces', workspace.id, 'computers']">
-                    {{ workspace.name }}
-                  </a>
+              <p class="card-text text-body-secondary mb-0">
+                Code {{ workspace.code }} · {{ workspace.capacity }} postes
+              </p>
 
-                </h3>
+            </div>
 
-                <p class="text-body-secondary mb-1">Code : {{ workspace.code }}</p>
-
-                <p class="mb-0">Capacité : {{ workspace.capacity }} personnes</p>
-
-              </div>
+            @if (auth.isAdmin()) {
 
               <div class="card-footer bg-transparent border-0 text-end">
 
                 <button type="button"
-                        class="btn btn-sm btn-outline theme-danger card-action"
+                        class="btn btn-sm btn-outline-danger card-action"
                         (click)="deleteWorkspace(workspace)">
                   Supprimer<span class="visually-hidden"> {{ workspace.name }}</span>
                 </button>
 
               </div>
 
-            </div>
+            }
 
-          </li>
-          
-        }
+          </div>
 
-      </ul>
+        </li>
 
-    } @else {
+      }
 
-      <p class="text-body-secondary mb-0">Aucune salle disponible dans cet espace.</p>
+    </ul>
 
-    }
+  } @else {
 
-  </section>
+    <p class="text-body-secondary mb-0">Aucune zone dans cet espace.</p>
 
-</div>
+  }
+
+</section>

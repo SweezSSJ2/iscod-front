@@ -1,4 +1,4 @@
-<form [formGroup]="form" (ngSubmit)="save()" novalidate class="card shadow-sm p-4 mt-3">
+<form [formGroup]="form" (ngSubmit)="save()" novalidate class="card panel shadow-sm p-4 mt-3">
 
   <h2 class="h5 mb-4">Ajouter une zone de travail</h2>
 
@@ -75,7 +75,7 @@
 
   <div>
 
-    <button type="submit" class="btn-outline theme-success" [disabled]="loading()">
+    <button type="submit" class="btn btn-primary" [disabled]="loading()">
 
       @if (loading()) {
 

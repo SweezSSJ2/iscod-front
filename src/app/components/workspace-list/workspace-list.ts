@@ -2,6 +2,7 @@ import { Component, OnInit, inject, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { WorkspaceService } from '../../services/workspace-service';
 import { ToastService } from '../../services/toast-service';
+import { AuthService } from '../../services/auth-service';
 import { Workspace } from '../../models/workspace.model';
 import { BackButton } from '../back-button/back-button';
 import { WorkspaceForm } from '../workspace-form/workspace-form';
@@ -18,6 +19,7 @@ export class WorkspaceList implements OnInit {
   private route = inject(ActivatedRoute);
   private workspaceService = inject(WorkspaceService);
   private toast = inject(ToastService);
+  protected readonly auth = inject(AuthService);
 
   officeId = signal('');
   workspaces = signal<Workspace[]>([]);
@@ -28,7 +30,7 @@ export class WorkspaceList implements OnInit {
     const id = this.route.snapshot.paramMap.get('officeId');
 
     if (!id) {
-      this.errorMessage.set('Identifiant de l’office introuvable.');
+      this.errorMessage.set('Identifiant de l’espace introuvable.');
       this.loading.set(false);
       return;
     }
@@ -44,7 +46,7 @@ export class WorkspaceList implements OnInit {
         this.loading.set(false);
       },
       error: () => {
-        this.errorMessage.set('Impossible de récupérer les salles.');
+        this.errorMessage.set('Impossible de récupérer les zones.');
         this.loading.set(false);
       }
     });
