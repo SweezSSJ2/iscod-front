@@ -1,1 +1,78 @@
-<p>booking-form works!</p>
+<app-back-button [fallback]="['/offices']" />
+
+<h1 class="h2 mb-1">Réserver un poste</h1>
+
+<p class="text-body-secondary mb-4">
+  Sélectionnez un ou plusieurs jours dans le calendrier, puis envoyez la demande.
+</p>
+
+<section class="card panel shadow-sm p-4 booking-panel" aria-labelledby="booking-title">
+
+  <h2 id="booking-title" class="h5 mb-3">Choix des jours</h2>
+
+  <mat-calendar
+    [minDate]="minDate"
+    [dateFilter]="dateFilter"
+    [dateClass]="dateClass"
+    (selectedChange)="toggleDate($event)" />
+
+  <ul class="list-unstyled d-flex gap-4 small mt-3 mb-4">
+    <li><span class="dot dot-selected" aria-hidden="true"></span> Sélectionné</li>
+    <li><span class="dot dot-booked" aria-hidden="true"></span> Déjà réservé (barré)</li>
+  </ul>
+
+  @if (selectedDates().length > 0) {
+
+    <h3 class="h6">Jours sélectionnés</h3>
+
+    <ul class="list-group mb-4">
+
+      @for (iso of selectedDates(); track iso) {
+
+        <li class="list-group-item d-flex justify-content-between align-items-center">
+          {{ iso | date: 'dd/MM/yyyy' }}
+          <button type="button" class="btn btn-sm btn-outline-danger" (click)="removeDate(iso)">
+            Retirer<span class="visually-hidden"> le {{ iso | date: 'dd/MM/yyyy' }}</span>
+          </button>
+        </li>
+
+      }
+
+    </ul>
+
+  }
+
+  <div aria-live="polite">
+
+    @if (errorMessage(); as message) {
+      <div class="alert alert-danger" role="alert">{{ message }}</div>
+    }
+
+    @if (successMessage(); as message) {
+      <div class="alert alert-success">{{ message }}</div>
+    }
+
+  </div>
+
+  <div>
+
+    <button type="button" class="btn btn-primary"
+            [disabled]="selectedDates().length === 0 || submitting()"
+            (click)="submit()">
+
+      @if (submitting()) {
+
+        <span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>
+        Envoi...
+
+      } @else {
+
+        Envoyer la demande ({{ selectedDates().length }} jour(s))
+
+      }
+
+    </button>
+
+  </div>
+
+</section>
